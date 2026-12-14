@@ -1,0 +1,52 @@
+# Python caches and virtual environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+.env
+.env.*
+
+# Training artifacts and checkpoints
+runs/
+*.pt
+*.pth
+*.ckpt
+*.onnx
+events.out.tfevents.*
+
+# Logs and generated temporary files
+*.log
+*.tmp
+*.pid
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Downloaded publisher kits; retain the project paper sources in docs/aaai27.
+docs/AuthorKit27.zip
+docs/aaai27_author_kit/
+
+# Manuscripts, figures and local working outputs (not code)
+*.docx
+*.zip
+*.tar.gz
+
+# Backups and packaging metadata
+*.bak
+*.bak_*
+*.before_*
+*.egg-info/
+package-lock.json
+node_modules/
+
+# Duplicate bundle of the 12 h baseline scripts (originals live in scripts/)
+scripts/twelve_hour_baselines/
+
+# Machine-local launcher
+run_post_base.sh

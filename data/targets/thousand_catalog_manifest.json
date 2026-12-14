@@ -1,0 +1,167 @@
+{
+  "format": "satmarl-task-catalog-v1",
+  "created_at_utc": "2026-08-01T04:56:05.430310Z",
+  "design": {
+    "spatial_sampling": "one jittered point per equal-area sin(latitude)-longitude cell",
+    "orbit_aligned": false,
+    "geographic_demand_model": "global synthetic benchmark",
+    "mode_weights": {
+      "optical": 0.6,
+      "sar": 0.3,
+      "infrared": 0.1
+    },
+    "cooperation_weights": {
+      "single": 0.7,
+      "sequential": 0.2,
+      "simultaneous": 0.1
+    },
+    "area_fraction": 0.0,
+    "area_size_weights": {
+      "small": 0.3333333333333333,
+      "medium": 0.3333333333333333,
+      "large": 0.3333333333333333
+    },
+    "area_size_ranges_km": {
+      "small": [
+        12.0,
+        50.0
+      ],
+      "medium": [
+        50.0,
+        140.0
+      ],
+      "large": [
+        140.0,
+        300.0
+      ]
+    },
+    "area_collaboration": "derived at reset from target dimensions, payload swath, observation duration, resolution, and compatible satellites",
+    "priority_design": "balanced integer quotas from 1 through 10",
+    "window_design": "stratified uniform [8, 32] steps",
+    "minimum_within_and_cross_split_separation_deg": 0.0,
+    "cooperative_observers": [
+      2,
+      5
+    ]
+  },
+  "parameters": {
+    "train_count": 24576,
+    "test_count": 49152,
+    "train_seed": 4701,
+    "test_seed": 4702,
+    "max_steps": 240,
+    "train_equal_area_grid": [
+      128,
+      192
+    ],
+    "test_equal_area_grid": [
+      192,
+      256
+    ]
+  },
+  "train": {
+    "rows": 24576,
+    "unique_target_ids": 24576,
+    "unique_coordinates": 24576,
+    "mode_counts": {
+      "infrared": 2458,
+      "optical": 14745,
+      "sar": 7373
+    },
+    "cooperation_counts": {
+      "sequential": 4915,
+      "simultaneous": 2458,
+      "single": 17203
+    },
+    "target_type_counts": {
+      "point": 24576
+    },
+    "area_size_counts": {},
+    "priority_counts": {
+      "1": 2458,
+      "2": 2458,
+      "3": 2458,
+      "4": 2458,
+      "5": 2458,
+      "6": 2458,
+      "7": 2457,
+      "8": 2457,
+      "9": 2457,
+      "10": 2457
+    },
+    "spatial": {
+      "mean_sin_latitude": 3.511950993625885e-06,
+      "std_sin_latitude": 0.577352706385802,
+      "north_fraction": 0.5,
+      "longitude_resultant_length": 1.3802876676660028e-05
+    },
+    "time_windows": {
+      "release_min": 0,
+      "release_max": 231,
+      "window_min": 8,
+      "window_max": 32,
+      "window_mean": 20.0
+    }
+  },
+  "test": {
+    "rows": 49152,
+    "unique_target_ids": 49152,
+    "unique_coordinates": 49152,
+    "mode_counts": {
+      "infrared": 4915,
+      "optical": 29491,
+      "sar": 14746
+    },
+    "cooperation_counts": {
+      "sequential": 9831,
+      "simultaneous": 4915,
+      "single": 34406
+    },
+    "target_type_counts": {
+      "point": 49152
+    },
+    "area_size_counts": {},
+    "priority_counts": {
+      "1": 4916,
+      "2": 4916,
+      "3": 4915,
+      "4": 4915,
+      "5": 4915,
+      "6": 4915,
+      "7": 4915,
+      "8": 4915,
+      "9": 4915,
+      "10": 4915
+    },
+    "spatial": {
+      "mean_sin_latitude": -5.673541495028669e-06,
+      "std_sin_latitude": 0.5773459652309475,
+      "north_fraction": 0.5,
+      "longitude_resultant_length": 5.145407231582627e-06
+    },
+    "time_windows": {
+      "release_min": 0,
+      "release_max": 231,
+      "window_min": 8,
+      "window_max": 32,
+      "window_mean": 20.0
+    }
+  },
+  "split_audit": {
+    "exact_coordinate_overlap": 0,
+    "minimum_train_separation_deg": null,
+    "minimum_test_separation_deg": null,
+    "minimum_cross_split_separation_deg": null,
+    "separation_audit": "skipped_for_large_catalog"
+  },
+  "files": {
+    "train": {
+      "path": "thousand_train_requests.csv",
+      "sha256": "94fda1c4a3ce847dc6c4cada430732fbd036ff4e77ea60b1410506f90fafcf44"
+    },
+    "test": {
+      "path": "thousand_test_requests.csv",
+      "sha256": "4d1ac5e3bf7a2ba163d6e3a5cd0ad74fc75fddf11335d318bccb47adf3a61822"
+    }
+  }
+}
